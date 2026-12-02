@@ -68,9 +68,9 @@ export function PieceTray({
               onDragStart={(e) => handleTrayDragStart(e, piece)}
               className={`relative flex aspect-square items-center justify-center rounded-lg border p-1 transition focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
                 isSelected
-                  ? 'border-emerald-400 bg-emerald-500/20 ring-2 ring-emerald-400/70'
-                  : 'border-stone-700 bg-stone-800/90 hover:border-stone-500 hover:bg-stone-700/80'
-              } ${isPieceHinted ? 'animate-hint-tray border-sky-400 bg-sky-500/20' : ''}`}
+                  ? 'border-emerald-400 bg-emerald-500/25 ring-2 ring-emerald-400/70'
+                  : 'border-stone-600/80 bg-[#4a423b] hover:border-stone-400 hover:bg-[#574e46]'
+              } ${isPieceHinted ? 'animate-hint-tray border-sky-400 bg-sky-500/25' : ''}`}
             >
               <ChessPieceSvg piece={piece} className="h-full w-full" />
             </button>
@@ -83,7 +83,7 @@ export function PieceTray({
   const noHintsLeft = hintsRemaining <= 0;
 
   return (
-    <div className="flex flex-col gap-4 rounded-xl border border-stone-800 bg-stone-900/85 p-4 shadow-lg">
+    <div className="flex flex-col gap-4 rounded-xl border border-stone-800 bg-stone-900/85 p-3.5 shadow-lg touch-manipulation sm:p-4">
       <div className="flex items-center justify-between text-xs text-stone-300">
         <span className="font-medium">
           {selectedPiece ? `Selected: ${PIECE_LABELS[selectedPiece]}` : 'Tap a piece (or drag onto board)'}
@@ -138,16 +138,16 @@ export function PieceTray({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           <button
             type="button"
             onClick={() => onUseHint('square')}
             disabled={noHintsLeft || !canUseSquareHint}
-            className="flex flex-col items-start rounded-lg border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-left transition hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex flex-col items-start rounded-lg border border-amber-500/35 bg-amber-500/10 px-2.5 py-2 text-left transition hover:bg-amber-500/20 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3"
           >
-            <span className="text-xs font-semibold text-amber-200">Square Hint</span>
-            <span className="text-[11px] text-amber-300/80">
-              +{squareHintCount} {squareHintCount === 1 ? 'sq' : 'sqs'} · -{HINT_COSTS.square} pts
+            <span className="text-[11px] font-semibold text-amber-200 sm:text-xs">Square Hint</span>
+            <span className="text-[10px] text-amber-300/80 sm:text-[11px]">
+              +{squareHintCount} {squareHintCount === 1 ? 'sq' : 'sqs'} · -{HINT_COSTS.square}
             </span>
           </button>
 
@@ -155,11 +155,11 @@ export function PieceTray({
             type="button"
             onClick={() => onUseHint('piece')}
             disabled={noHintsLeft || !canUsePieceHint}
-            className="flex flex-col items-start rounded-lg border border-sky-500/35 bg-sky-500/10 px-3 py-2 text-left transition hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex flex-col items-start rounded-lg border border-sky-500/35 bg-sky-500/10 px-2.5 py-2 text-left transition hover:bg-sky-500/20 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3"
           >
-            <span className="text-xs font-semibold text-sky-200">Piece Hint</span>
-            <span className="text-[11px] text-sky-300/80">
-              Glows tray · -{HINT_COSTS.piece} pts
+            <span className="text-[11px] font-semibold text-sky-200 sm:text-xs">Piece Hint</span>
+            <span className="text-[10px] text-sky-300/80 sm:text-[11px]">
+              Glows tray · -{HINT_COSTS.piece}
             </span>
           </button>
 
@@ -167,11 +167,11 @@ export function PieceTray({
             type="button"
             onClick={() => onUseHint('both')}
             disabled={noHintsLeft || !canUseBothHint}
-            className="flex flex-col items-start rounded-lg border border-violet-500/35 bg-violet-500/10 px-3 py-2 text-left transition hover:bg-violet-500/20 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex flex-col items-start rounded-lg border border-violet-500/35 bg-violet-500/10 px-2.5 py-2 text-left transition hover:bg-violet-500/20 disabled:cursor-not-allowed disabled:opacity-40 sm:px-3"
           >
-            <span className="text-xs font-semibold text-violet-200">Piece + Square</span>
-            <span className="text-[11px] text-violet-300/80">
-              Reveals 1 · -{HINT_COSTS.both} pts
+            <span className="text-[11px] font-semibold text-violet-200 sm:text-xs">Piece + Square</span>
+            <span className="text-[10px] text-violet-300/80 sm:text-[11px]">
+              Reveals 1 · -{HINT_COSTS.both}
             </span>
           </button>
         </div>

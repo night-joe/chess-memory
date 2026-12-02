@@ -129,7 +129,7 @@ export function ChessBoard({
     <div
       role="grid"
       aria-label="Chess board"
-      className={`grid grid-cols-8 aspect-square w-full overflow-hidden rounded-lg border-2 border-stone-700 shadow-2xl select-none ${className}`}
+      className={`grid grid-cols-8 aspect-square w-full overflow-hidden rounded-lg border-2 border-stone-700 shadow-2xl select-none touch-manipulation ${className}`}
     >
       {squares.map((square, idx) => {
         const isLight = isLightSquare(square);

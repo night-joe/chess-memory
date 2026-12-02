@@ -275,7 +275,7 @@ export function GameStage({
   if (phase === 'memorize') {
     const secondsText = (memorizeTimer.remainingMs / 1000).toFixed(1);
     return (
-      <section className="mx-auto flex w-full max-w-xl flex-col items-center gap-4 px-4 py-6">
+      <section className="mx-auto flex w-full max-w-[512px] flex-col items-center gap-4 px-4 py-6">
         <div className="flex w-full items-center justify-between text-sm">
           <div className="flex items-center gap-2">
             <span className="rounded-md bg-amber-500/20 px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-amber-300 ring-1 ring-amber-500/40">
