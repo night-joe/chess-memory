@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type {
   BoardMap,
   DifficultyConfig,
@@ -59,6 +59,14 @@ export function RevealPanel({
   onChangeLevel,
 }: RevealPanelProps) {
   const [viewMode, setViewMode] = useState<BoardViewMode>('diff');
+  const moveListRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = moveListRef.current;
+    if (el) {
+      el.scrollTop = el.scrollHeight;
+    }
+  }, [position.id]);
 
   const accuracyPct = Math.round(evaluation.accuracy * 100);
   const isNewBestScore =
@@ -310,7 +318,10 @@ export function RevealPanel({
             </div>
 
             {movePairs.length > 0 && (
-              <div className="mt-3 max-h-36 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/70 p-2.5 text-xs leading-relaxed text-stone-300">
+              <div
+                ref={moveListRef}
+                className="mt-3 max-h-36 overflow-y-auto rounded-lg border border-stone-800 bg-stone-950/70 p-2.5 text-xs leading-relaxed text-stone-300"
+              >
                 {movePairs.map((pair) => (
                   <span key={pair.moveNumber} className="mr-2 inline-block">
                     <span className="mr-1 text-stone-500">{pair.moveNumber}.</span>

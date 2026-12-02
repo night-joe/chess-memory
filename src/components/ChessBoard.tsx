@@ -129,7 +129,7 @@ export function ChessBoard({
     <div
       role="grid"
       aria-label="Chess board"
-      className={`grid grid-cols-8 aspect-square w-full overflow-hidden rounded-lg border-2 border-stone-700 shadow-2xl select-none touch-manipulation ${className}`}
+      className={`grid grid-cols-8 grid-rows-8 aspect-square w-full overflow-hidden rounded-lg border-2 border-stone-700 shadow-2xl select-none touch-manipulation ${className}`}
     >
       {squares.map((square, idx) => {
         const isLight = isLightSquare(square);
@@ -191,7 +191,7 @@ export function ChessBoard({
               }
             }}
             onDrop={(e) => handleDrop(e, square)}
-            className={`relative flex items-center justify-center p-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
+            className={`relative flex aspect-square h-full w-full min-h-0 min-w-0 items-center justify-center p-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 ${
               isLight ? 'bg-[#ecd6b2]' : 'bg-[#ad8056]'
             } ${interactive ? 'cursor-pointer hover:brightness-105' : 'cursor-default'}`}
           >

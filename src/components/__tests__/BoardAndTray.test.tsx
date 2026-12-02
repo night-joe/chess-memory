@@ -65,8 +65,11 @@ function RecallHarness({ initialBoard = {} as BoardMap }) {
 }
 
 describe('ChessBoard & PieceTray', () => {
-  it('renders 64 squares and respects white vs black orientation', () => {
+  it('renders 64 squares with equal 8x8 grid classes and respects white vs black orientation', () => {
     const { container, rerender } = render(<ChessBoard board={{}} orientation="w" />);
+    const grid = screen.getByRole('grid', { name: 'Chess board' });
+    expect(grid.className).toContain('grid-cols-8');
+    expect(grid.className).toContain('grid-rows-8');
     let squares = Array.from(container.querySelectorAll<HTMLButtonElement>('[data-square]')).map(
       (el) => el.dataset.square,
     );
