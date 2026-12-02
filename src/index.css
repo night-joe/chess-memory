@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@keyframes hintSquareGlow {
+  0%,
+  100% {
+    box-shadow: inset 0 0 0 3px rgba(251, 191, 36, 0.95), 0 0 12px rgba(251, 191, 36, 0.7);
+    background-color: rgba(251, 191, 36, 0.28);
+  }
+  50% {
+    box-shadow: inset 0 0 0 4px rgba(254, 240, 138, 1), 0 0 22px rgba(251, 191, 36, 0.95);
+    background-color: rgba(251, 191, 36, 0.5);
+  }
+}
+
+@keyframes hintTrayGlow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.9), 0 0 12px rgba(56, 189, 248, 0.65);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 3px rgba(125, 211, 252, 1), 0 0 22px rgba(56, 189, 248, 0.95);
+    transform: scale(1.06);
+  }
+}
+
+.animate-hint-square {
+  animation: hintSquareGlow 1.15s ease-in-out infinite;
+}
+
+.animate-hint-tray {
+  animation: hintTrayGlow 1.05s ease-in-out infinite;
+}

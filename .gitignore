@@ -1,0 +1,27 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Cloudflare / Wrangler
+.wrangler/
+.dev.vars
+
+# Python extractor environment & raw PGN archives
+.venv/
+__pycache__/
+*.py[cod]
+*.pgn
+*.pgn.zst
+
+# Local-only notes & env files
+*.local.md
+.env
+.env.*
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
